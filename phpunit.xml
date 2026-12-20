@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php" colors="true" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="Unidade"><directory>tests/Unit</directory></testsuite>
+        <testsuite name="Integracao"><directory>tests/Integracao</directory></testsuite>
+    </testsuites>
+    <php>
+        <!-- Banco exclusivo de testes: é apagado e recriado a cada execução -->
+        <env name="ERP_DB_DSN" value="mysql:host=127.0.0.1;dbname=erp_teste;charset=utf8mb4" force="false"/>
+        <env name="ERP_DB_USUARIO" value="erp" force="false"/>
+        <env name="ERP_DB_SENHA" value="erp" force="false"/>
+        <env name="ERP_STORAGE" value="/tmp/erp-testes-storage" force="false"/>
+    </php>
+</phpunit>

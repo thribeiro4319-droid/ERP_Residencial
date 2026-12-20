@@ -1,0 +1,106 @@
+# ERP Residencial - Família Ribeiro
+# Subir:  docker compose up -d --build      (veja docs/INSTALACAO.md)
+name: erp-residencial
+
+x-app: &app
+  build: .
+  image: erp-residencial:latest
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    ERP_DB_DSN: "mysql:host=db;dbname=${DB_NOME:-erp};charset=utf8mb4"
+    ERP_DB_USUARIO: ${DB_USUARIO:-erp}
+    ERP_DB_SENHA: ${DB_SENHA:?defina DB_SENHA no .env}
+    ERP_CHAVE_MESTRA_ARQUIVO: /run/secrets/chave_mestra
+    WAHA_URL: http://waha:3000
+    ERP_URL_INTERNA: http://app
+  secrets: [chave_mestra]
+  volumes:
+    - documentos:/var/www/erp/storage
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  app:
+    <<: *app
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/?p=login"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  agendador:
+    <<: *app
+    environment:
+      ERP_DB_DSN: "mysql:host=db;dbname=${DB_NOME:-erp};charset=utf8mb4"
+      ERP_DB_USUARIO: ${DB_USUARIO:-erp}
+      ERP_DB_SENHA: ${DB_SENHA:?defina DB_SENHA no .env}
+      ERP_CHAVE_MESTRA_ARQUIVO: /run/secrets/chave_mestra
+      WAHA_URL: http://waha:3000
+      ERP_PAPEL: agendador
+    command: ["php", "bin/agendador.php"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NOME:-erp}
+      MARIADB_USER: ${DB_USUARIO:-erp}
+      MARIADB_PASSWORD: ${DB_SENHA:?defina DB_SENHA no .env}
+      MARIADB_ROOT_PASSWORD: ${DB_SENHA_ROOT:?defina DB_SENHA_ROOT no .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - banco:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  waha:
+    image: devlikeapro/waha:${WAHA_VERSAO:-latest}
+    restart: unless-stopped
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY:?defina WAHA_API_KEY no .env}
+      WAHA_DASHBOARD_ENABLED: "false"
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WHATSAPP_DOWNLOAD_MEDIA: "true"
+      WAHA_MEDIA_STORAGE: LOCAL
+      WHATSAPP_FILES_LIFETIME: "3600"
+      WAHA_BASE_URL: http://waha:3000
+      TZ: America/Sao_Paulo
+    volumes:
+      - waha_sessoes:/app/.sessions
+      - waha_midia:/app/.media
+    # Sem porta publicada: só o ERP fala com o WAHA, pela rede interna.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMINIO: ${DOMINIO:?defina DOMINIO no .env}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dados:/data
+      - caddy_config:/config
+    depends_on: [app]
+
+secrets:
+  chave_mestra:
+    file: ./segredos/chave_mestra
+
+volumes:
+  banco:
+  documentos:
+  waha_sessoes:
+  waha_midia:
+  caddy_dados:
+  caddy_config:

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evento xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00"><infEvento Id="EVT1"><pedRegEvento versao="1.00"><infPedReg Id="PRE1"><tpAmb>2</tpAmb><chNFSe>35503082212345678000110000000000000012612000000001</chNFSe><e101101><xDesc>Cancelamento de NFS-e</xDesc><cMotivo>1</cMotivo><xMotivo>Erro na emissão</xMotivo></e101101></infPedReg></pedRegEvento></infEvento></evento>

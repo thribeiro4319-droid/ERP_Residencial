@@ -1,0 +1,10 @@
+.git
+.env
+segredos
+vendor
+storage/*
+tests
+.phpunit.cache
+docs
+*.pfx
+*.p12

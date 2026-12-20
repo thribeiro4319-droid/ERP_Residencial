@@ -1,8 +1,10 @@
 /vendor/
-/config/config.php
-/storage/arquivos/*
-/storage/logs/*
-/storage/certificado/*
-!/storage/**/.gitkeep
+/.env
+/segredos/
+/storage/*
+!/storage/.gitkeep
+/.phpunit.cache/
 *.pfx
 *.p12
+!/tests/fixtures/*.pfx
+/config/config.php

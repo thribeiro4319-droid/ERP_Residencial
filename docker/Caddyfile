@@ -1,0 +1,11 @@
+# HTTPS automático (Let's Encrypt) para o domínio do ERP
+{$DOMINIO} {
+	encode gzip
+	# O webhook do WAHA só é chamado pela rede interna do Docker
+	@interno path /webhook/waha.php
+	respond @interno 404
+	reverse_proxy app:80
+	header {
+		-Server
+	}
+}
