@@ -1,0 +1,56 @@
+/* Identidade: ERP Residencial · Família Ribeiro — azul-marinho, dourado, prata e verde escuro */
+:root{
+  --fundo:#0c1621;--card:#132131;--card-2:#182a3d;--borda:#22374d;
+  --texto:#e8eaee;--suave:#9aa6b4;
+  --ouro:#d9a93c;--ouro-claro:#f5c74d;--ouro-escuro:#a9791f;
+  --verde:#3d7a3a;--verde-escuro:#1f3d22;
+  --alerta:#e58a5f;--alerta-bg:#3a2219
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at -10% -20%,#173323 0%,transparent 55%),var(--fundo);background-attachment:fixed;color:var(--texto)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.4rem 1.2rem;background:var(--fundo);border-bottom:1px solid var(--ouro-escuro)}
+header a{color:var(--texto);text-decoration:none}
+.logo img{height:76px;display:block}
+nav a{margin-left:1.1rem;color:var(--suave);font-weight:500}
+nav a:hover{color:var(--ouro-claro)}
+main{max-width:980px;margin:0 auto;padding:1.4rem 1.2rem}
+.card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--borda);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem}
+h2,h3{margin:.2rem 0 .8rem;color:var(--ouro-claro);font-weight:600}
+.mesnav{display:flex;align-items:center;justify-content:center;gap:1.4rem;margin-bottom:.6rem}
+.mesnav h2{margin:0}
+.mesnav a{font-size:1.7rem;text-decoration:none;color:var(--ouro)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.kpi span{display:block;color:var(--suave);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.kpi strong{font-size:1.4rem;color:#fff}
+.kpi:first-child strong{color:var(--ouro-claro)}
+.kpi small{display:block;color:var(--suave);font-size:.75rem;margin-top:.3rem}
+.kpi.alerta{background:var(--alerta-bg);border-color:#6b3a24}
+.kpi.alerta strong{color:var(--alerta)}
+.barra{display:grid;grid-template-columns:160px 1fr 120px;gap:.8rem;align-items:center;margin:.4rem 0}
+.barra div{background:#0e1a27;border-radius:4px;height:10px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--ouro-escuro),var(--ouro-claro))}
+.barra b{text-align:right;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--borda)}
+th{font-size:.75rem;color:var(--suave);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+td a{color:var(--texto)}td a:hover{color:var(--ouro-claro)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{font-size:.8rem;color:var(--suave)}
+tr.pendente{background:rgba(229,138,95,.06)}
+.tag{font-size:.72rem;padding:.1rem .5rem;border-radius:99px;background:var(--verde-escuro);color:#9fd39a}
+.tag.erro,.tag.ignorado{background:var(--alerta-bg);color:var(--alerta)}
+.topo{display:flex;justify-content:space-between;align-items:center}
+.btn,button{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#1a1405;border:0;border-radius:8px;padding:.55rem 1.1rem;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover,button:hover{filter:brightness(1.06)}
+button.perigo{background:transparent;color:var(--alerta);border:1px solid var(--alerta)}
+.form label{display:block;margin-bottom:.85rem;font-size:.85rem;color:var(--suave)}
+input,select{display:block;width:100%;margin-top:.25rem;padding:.6rem;background:#0e1a27;border:1px solid var(--borda);border-radius:8px;font:inherit;color:var(--texto)}
+input:focus,select:focus{outline:none;border-color:var(--ouro)}
+a{color:var(--ouro-claro)}
+.login{max-width:380px;margin:8vh auto;text-align:center}
+.login img{width:100%;border-radius:10px;margin-bottom:1rem}
+.login input{margin-bottom:.8rem}
+.login button{width:100%}
+.erro{color:var(--alerta)}
+.excluir{text-align:right}
+@media (max-width:640px){.barra{grid-template-columns:100px 1fr 95px}nav a{margin-left:.7rem}.logo img{height:52px}}

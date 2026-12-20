@@ -1,0 +1,8 @@
+/vendor/
+/config/config.php
+/storage/arquivos/*
+/storage/logs/*
+/storage/certificado/*
+!/storage/**/.gitkeep
+*.pfx
+*.p12
